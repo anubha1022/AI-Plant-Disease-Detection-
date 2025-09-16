@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Plant Disease Detection</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f9f6;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+      background-color: #4CAF50;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #f0f0f0;
+    }
+
+    .main-section {
+      width: 100%;
+      max-width: 900px;
+      padding: 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .upload-box,
+    .chat-box {
+      flex: 1;
+      min-width: 280px;
+      background-color: #ffffff;
+      border: 1px solid #c8e6c9;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .upload-box h2,
+    .chat-box h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #2e7d32;
+    }
+
+    .upload-box label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .camera-button,
+    .file-button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .camera-button:hover,
+    .file-button:hover {
+      background-color: #388e3c;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-box input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background-color: #66bb6a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .upload-box input[type="submit"]:hover {
+      background-color: #4CAF50;
+    }
+
+    .chat-box p {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .chat-box input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .chat-box button:hover {
+      background-color: #388e3c;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #666;
+      background-color: #e8f5e9;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .main-section {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 28px;
+      }
+
+      header p {
+        font-size: 16px;
+      }
+
+      .upload-box,
+      .chat-box {
+        padding: 20px;
+      }
+
+      .upload-box h2,
+      .chat-box h2 {
+        font-size: 20px;
+      }
+
+      .camera-button,
+      .file-button,
+      .upload-box input[type="submit"],
+      .chat-box button {
+        font-size: 15px;
+        padding: 12px;
+      }
+
+      .chat-box input[type="text"] {
+        font-size: 15px;
+      }
+
+      footer {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 AI Plant Disease Detection</h1>
+    <p>Choose a leaf image or capture one with your camera to get instant diagnosis</p>
+  </header>
+
+  <div class="main-section">
+
+    <div class="upload-box">
+      <h2>Upload photo here 👇</h2>
+      <form action="detect.html" method="post" enctype="multipart/form-data">
+        <!-- File Upload Button -->
+        <label for="fileInput" class="file-button">📁 Upload from Device</label>
+        <input type="file" id="fileInput" name="fileInput" accept="image/*">
+
+        <!-- Camera Capture Button -->
+        <label for="cameraInput" class="camera-button">📷 Capture with Camera</label>
+        <input type="file" id="cameraInput" name="cameraInput" accept="image/*" capture="environment">
+
+        <input type="submit" value="Detect Disease">
+      </form>
+     
+    </div>
+
+    <div class="chat-box">
+      <h2>Ask Our AI Assistant</h2>
+      <p>Need help with plant care or treatment? Ask your question below:</p>
+      <input type="text" placeholder="e.g. How to treat leaf blight?" />
+      <button>Ask</button>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 SmartCrop AI | Available in Tamil, Hindi, and English
+  </footer>
+
+</body>
+</html>

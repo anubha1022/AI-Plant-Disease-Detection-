@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnosis Result - SmartCrop AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f9f6;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+    }
+
+    header {
+      width: 100%;
+      padding: 30px 20px;
+      text-align: center;
+      background-color: #4CAF50;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 16px;
+      color: #f0f0f0;
+    }
+
+    .result-section {
+      width: 100%;
+      max-width: 900px;
+      padding: 30px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .image-box,
+    .diagnosis-box,
+    .chat-box {
+      flex: 1;
+      min-width: 280px;
+      background-color: #ffffff;
+      border: 1px solid #c8e6c9;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .image-box h2,
+    .diagnosis-box h2,
+    .chat-box h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #2e7d32;
+    }
+
+    .image-box img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .diagnosis-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .diagnosis-box li {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .chat-box p {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .chat-box input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .chat-box button:hover {
+      background-color: #388e3c;
+    }
+
+    .chat-response {
+      margin-top: 15px;
+      background-color: #e8f5e9;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #2e7d32;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #666;
+      background-color: #e8f5e9;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .result-section {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 26px;
+      }
+
+      header p {
+        font-size: 15px;
+      }
+
+      .image-box,
+      .diagnosis-box,
+      .chat-box {
+        padding: 20px;
+      }
+
+      .image-box h2,
+      .diagnosis-box h2,
+      .chat-box h2 {
+        font-size: 20px;
+      }
+
+      .chat-box input[type="text"],
+      .chat-box button {
+        font-size: 15px;
+        padding: 10px;
+      }
+
+      .chat-response {
+        font-size: 14px;
+      }
+
+      footer {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Diagnosis Result</h1>
+    <p>Your plant leaf has been analyzed using SmartCrop AI</p>
+  </header>
+
+  <div class="result-section">
+
+    <div class="image-box">
+      <h2>📷 Your Uploaded Leaf Image</h2>
+      <img id="leafImageDisplay" src="" alt="Uploaded Leaf Image">
+    </div>
+
+    <div class="diagnosis-box">
+      <h2>🧠 AI Diagnosis Summary</h2>
+      <ul>
+        <li><strong>Disease Detected:</strong> Leaf Blight</li>
+        <li><strong>Confidence Level:</strong> 92%</li>
+        <li><strong>Crop Type:</strong> Tomato</li>
+        <li><strong>Symptoms:</strong> Yellow spots, curling edges</li>
+        <li><strong>Cause:</strong> Fungal infection</li>
+        <li><strong>Spread Risk:</strong> High</li>
+        <li><strong>Treatment:</strong> Neem oil spray or copper fungicide</li>
+        <li><strong>Prevention:</strong> Avoid overhead watering, improve soil drainage</li>
+      </ul>
+    </div>
+
+    <div class="chat-box">
+      <h2>💬 Ask Our AI Assistant</h2>
+      <p>Need more help? Ask a question below:</p>
+      <input type="text" id="userQuestion" placeholder="e.g. Can I use homemade spray?" />
+      <button onclick="respondToUser()">Ask</button>
+      <div class="chat-response" id="chatResponse"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 SmartCrop AI | Available in Tamil, Hindi, and English
+  </footer>
+
+  <script>
+    const imageData = localStorage.getItem("uploadedImage");
+    if (imageData) {
+      document.getElementById("leafImageDisplay").src = imageData;
+    }
+
+    function respondToUser() {
+      const question = document.getElementById("userQuestion").value.trim();
+      const responseBox = document.getElementById("chatResponse");
+
+      if (question === "") {
+        responseBox.innerText = "Please enter a question.";
+        return;
+      }
+
+      if (question.toLowerCase().includes("homemade")) {
+        responseBox.innerText = "Yes, you can try a garlic or neem-based spray. Just ensure it's well diluted.";
+      } else if (question.toLowerCase().includes("spread")) {
+        responseBox.innerText = "Leaf blight spreads quickly in humid conditions. Isolate affected plants and treat immediately.";
+      } else {
+        responseBox.innerText = "Thanks for your question! Our AI assistant will guide you shortly.";
+      }
+    }
+  </script>
+
+</body>
+</html>

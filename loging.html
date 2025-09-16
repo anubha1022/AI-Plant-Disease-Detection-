@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - AI Plant Disease Detection</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f9f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .login-box {
+      background-color: #ffffff;
+      border: 1px solid #d0e6d5;
+      width: 360px;
+      max-width: 90%;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-box h1 {
+      font-size: 24px;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .login-box p.tagline {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .login-box input[type="email"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .login-box input[type="submit"] {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .login-box input[type="submit"]:hover {
+      background-color: #388e3c;
+      transform: scale(1.03);
+    }
+
+    .login-box p.signup {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .login-box a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-box a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 30px 20px;
+      }
+
+      .login-box h1 {
+        font-size: 20px;
+      }
+
+      .login-box p.tagline {
+        font-size: 13px;
+      }
+
+      .login-box input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+      }
+
+      .login-box p.signup {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>AI PLANT DISEASE DETECTION</h1>
+    <p class="tagline">Detect plant diseases with AI – Smart farming made easy!</p>
+
+    <form action="dashboard.html" method="post">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="submit" value="Login">
+    </form>
+
+    <p class="signup">Don’t have an account? <a href="file:///C:/Users/C%20Anubha/OneDrive/Desktop/sih%202/singupg.html">Sign Up</a></p>
+  </div>
+
+</body>
+</html>
